@@ -1,0 +1,159 @@
+.fuettern-wahl { background: #fff3c9; }
+.fuettern-wahl svg { width: 84%; }
+
+.augen-froh,
+.mund-normal,
+.mund-offen,
+.mund-kaut,
+.mund-zu { display: none; }
+
+/* Köpfe ausserhalb des Spiels schauen normal */
+.fuettern-wahl .mund-normal,
+.kachel .mund-normal,
+[data-laune="normal"] .mund-normal,
+[data-laune="satt"] .mund-normal,
+[data-laune="satt"] .augen-froh,
+[data-laune="offen"] .mund-offen,
+[data-laune="kaut"] .mund-kaut,
+[data-laune="nein"] .mund-zu { display: inline; }
+
+.fuettern-szene {
+  position: relative;
+  height: 100%;
+}
+
+.fuettern-tier {
+  position: absolute;
+  left: 38%;
+  bottom: 28%;
+  width: 60vw;
+  height: 72%;
+  transform: translateX(-50%);
+}
+.fuettern-tier svg {
+  width: 100%;
+  height: 100%;
+}
+.fuettern-tier .kopf,
+.fuettern-tier .mund-kaut,
+.fuettern-tier .arm-reibt {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fuettern-tier .arm-reibt { display: none; }
+[data-laune="satt"] .arm-reibt {
+  display: inline;
+  animation: bauch-reiben 0.7s ease-in-out infinite alternate;
+}
+[data-laune="satt"] .arm-rechts,
+[data-laune="satt"] .augen-offen { display: none; }
+[data-laune="kaut"] .mund-kaut { animation: kauen 0.25s ease-in-out infinite alternate; }
+[data-laune="nein"] .kopf { animation: kopfschuetteln 0.8s ease-in-out; }
+
+.fuettern-blase {
+  position: absolute;
+  top: 4%;
+  left: 62%;
+  right: 1%;
+  min-height: 26%;
+  padding: 16px 10px;
+  border-radius: 36px;
+  background: #fff;
+  box-shadow: 0 4px 10px #0002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.fuettern-blase::before {
+  content: "";
+  position: absolute;
+  right: calc(100% - 4px);
+  bottom: 24px;
+  border: 16px solid transparent;
+  border-right: 34px solid #fff;
+}
+.fuettern-blase .reihe { display: flex; gap: 8px; }
+.fuettern-blase .wunsch {
+  position: relative;
+  width: min(10vw, 15vh);
+}
+.fuettern-blase .erhalten svg { opacity: 0.3; }
+.fuettern-blase .erhalten::after {
+  content: "";
+  position: absolute;
+  left: 34%;
+  top: 12%;
+  width: 28%;
+  height: 56%;
+  border: solid #4fa336;
+  border-width: 0 9px 9px 0;
+  transform: rotate(42deg);
+}
+
+.fuettern-tisch {
+  position: absolute;
+  inset: 66% -10px -10px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 0 1.2vw;
+  border-top: 16px solid #d79a5b;
+  background: repeating-linear-gradient(#c0803f 0 58px, #a96d33 58px 62px);
+}
+.fuettern-tisch .rund { margin: 0 12px; }
+
+.fuettern-essen {
+  width: min(14.5vw, 21vh);
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 5px 3px #0004);
+}
+.fuettern-essen.gleitet { transition: transform 0.35s ease-out; }
+.fuettern-essen.gezogen {
+  position: relative;
+  z-index: 2;
+  cursor: grabbing;
+}
+.fuettern-essen.gegessen {
+  opacity: 0;
+  transition: transform 0.25s ease-in, opacity 0.05s 0.22s;
+}
+
+@media (orientation: portrait) {
+  .fuettern-tisch { padding: 0 6vw; }
+  .fuettern-essen { width: min(26vw, 13vh); }
+}
+
+.fuettern-kruemel {
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 40%;
+  background: #d9a05b;
+  opacity: 0;
+  pointer-events: none;
+  animation: kruemel 0.6s ease-in;
+}
+
+@keyframes kauen {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1.1); }
+}
+@keyframes kopfschuetteln {
+  20%, 60% { transform: translateX(-16px) rotate(-5deg); }
+  40%, 80% { transform: translateX(16px) rotate(5deg); }
+}
+@keyframes bauch-reiben {
+  from { transform: translate(6px, -12px); }
+  to { transform: translate(-12px, 14px); }
+}
+@keyframes kruemel {
+  from { opacity: 1; }
+  to { opacity: 0.6; transform: translate(var(--x), 130px); }
+}
