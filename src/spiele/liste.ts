@@ -1,3 +1,4 @@
+import { bilderraetsel } from "./bilderraetsel/bilderraetsel";
 import { fuettern } from "./fuettern/fuettern";
 import { memory } from "./memory/memory";
 import { puzzle } from "./puzzle/puzzle";
@@ -11,4 +12,4 @@ export interface Spiel {
 }
 
 // Neues Spiel: eigener Ordner unter src/spiele/ und ein Eintrag hier.
-export const spiele: Spiel[] = [memory, puzzle, fuettern];
+export const spiele: Spiel[] = [memory, puzzle, fuettern, bilderraetsel];

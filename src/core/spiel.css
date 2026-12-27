@@ -1,20 +1,21 @@
+/* Fester Platz der Knöpfe im oberen Streifen, für alle Seiten gleich */
+.haus-oben,
+.stufen-oben,
+.oben-rechts {
+  position: absolute;
+  top: 4px;
+}
+.haus-oben { left: 10px; }
+.stufen-oben { left: 86px; }
+.oben-rechts { right: 10px; }
+
 .spielflaeche {
   height: 100%;
   padding: 76px 10px 10px;
   background: linear-gradient(#a8e0ff, #dff5ff);
 }
 
-.haus-oben {
-  position: absolute;
-  top: 4px;
-  left: 10px;
-}
 
-.stufen-oben {
-  position: absolute;
-  top: 4px;
-  left: 86px;
-}
 
 .rund.stufenwahl {
   display: flex;

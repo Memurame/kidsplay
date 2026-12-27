@@ -1,22 +1,25 @@
 import "./memory.css";
+import { einstellungen } from "../../core/einstellungen";
 import { klang } from "../../core/klang";
 import { knopf } from "../../core/knopf";
 import { haus, nochmals, pfote } from "../../core/symbole";
 import { sterne } from "../../core/sterne";
 import { stufenAuswahl, stufenKnopf } from "../../core/stufen";
 import { tiere, tierNamen } from "../../core/tiere";
+import { Stufenverlauf } from "../../core/verlauf";
 import type { Spiel } from "../liste";
 import { MemoryLogik, spaltenzahl } from "./logik";
 
 const STUFEN = [3, 6, 10];
+const RUNDEN_PRO_STUFE = 2;
 const PAAR_ZEIGEN_MS = 1000;
-const FALSCH_ZEIGEN_MS = 1500;
 const EFFEKT_MS = 900;
 
 const karteImBild = (tier: string, x: number, drehung: number) =>
   `<g transform="translate(${x} 18) rotate(${drehung} 27 32)"><rect width="54" height="64" rx="9" fill="#fff" stroke="#e2a93b" stroke-width="3"/><svg x="5" y="10" width="44" height="44">${tier}</svg></g>`;
 
 function starten(container: HTMLElement, zurStartseite: () => void) {
+  const verlauf = new Stufenverlauf(RUNDEN_PRO_STUFE);
   let zeitgeber: number | undefined;
   let beobachter: ResizeObserver | undefined;
 
@@ -41,12 +44,16 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
   function stufeWaehlen() {
     const auswahl = stufenAuswahl(
       STUFEN.map((paare) => `${paare} Paare`),
-      (stufe) => spielen(stufe),
+      (stufe) => {
+        verlauf.waehlen(stufe);
+        spielen();
+      },
     );
     ansicht(hausKnopf("rund haus-oben"), auswahl);
   }
 
-  function spielen(stufe: number) {
+  function spielen() {
+    const { stufe } = verlauf;
     const logik = new MemoryLogik(tierNamen, STUFEN[stufe]!);
     const feld = document.createElement("div");
     feld.className = "memory-feld";
@@ -81,7 +88,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
           if (ergebnis === "paar") offene.forEach((karte) => sterne(feld, karte));
           if (logik.fertig) zeitgeber = window.setTimeout(() => schluss(stufe, logik), EFFEKT_MS);
         },
-        ergebnis === "paar" ? PAAR_ZEIGEN_MS : FALSCH_ZEIGEN_MS,
+        ergebnis === "paar" ? PAAR_ZEIGEN_MS : einstellungen.falschMs,
       );
     }
 
@@ -104,19 +111,20 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     });
     const knoepfe = document.createElement("div");
     knoepfe.className = "memory-knoepfe";
-    knoepfe.append(knopf("rund gross gruen", nochmals, "Nochmals spielen", () => spielen(stufe)), stufenKnopf("rund gross", stufe, stufeWaehlen), hausKnopf("rund gross"));
+    knoepfe.append(knopf("rund gross gruen", nochmals, "Nochmals spielen", spielen), stufenKnopf("rund gross", stufe, stufeWaehlen), hausKnopf("rund gross"));
     const ende = document.createElement("div");
     ende.className = "memory-ende";
     ende.append(parade, knoepfe);
     ansicht(ende);
     klang.schluss();
+    verlauf.geschafft();
   }
 
   container.style.setProperty(
     "--pfote",
     `url("data:image/svg+xml,${encodeURIComponent(pfote("#7db2e8"))}")`,
   );
-  stufeWaehlen();
+  spielen();
 }
 
 export const memory: Spiel = {

@@ -1,0 +1,92 @@
+.halten { touch-action: none; }
+.halten::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 6px solid #ffd23f;
+  opacity: 0;
+}
+.halten.haelt::after { animation: halten 2s linear; }
+
+.halten-hinweis {
+  position: absolute;
+  top: 14px;
+  right: 88px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: #fff;
+  color: #2d3e50;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 44px;
+  box-shadow: 0 3px 8px #0003;
+}
+
+@keyframes halten {
+  from { opacity: 0.2; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.einstellungen {
+  width: min(660px, 94vw);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: #fff;
+  color: #2d3e50;
+  box-shadow: 0 12px 40px #0005;
+}
+.einstellungen::backdrop { background: #1d3a5480; }
+
+.einstellungen .inhalt {
+  position: relative;
+  padding: 22px 30px 14px;
+}
+.einstellungen h2 {
+  margin: 0 70px 14px 0;
+  font-size: 32px;
+}
+.einstellungen .schliessen {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.einstellung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  min-height: 84px;
+  padding: 10px 0;
+  border-top: 2px solid #e3edf5;
+}
+.einstellung > div:first-child { flex: 1 1 200px; }
+.einstellung strong,
+.einstellung small { display: block; }
+.einstellung strong { font-size: 21px; }
+.einstellung small {
+  margin-top: 3px;
+  font-size: 15px;
+  color: #5b6f82;
+}
+.einstellung .auswahl { display: flex; gap: 8px; }
+
+.wahl {
+  min-width: 78px;
+  height: 56px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: #e3edf5;
+  color: #2d3e50;
+  font-size: 19px;
+  font-weight: 700;
+}
+.wahl[aria-pressed="true"] {
+  background: #3478bd;
+  color: #fff;
+}

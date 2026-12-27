@@ -11,11 +11,31 @@
 .fuettern-wahl .mund-normal,
 .kachel .mund-normal,
 [data-laune="normal"] .mund-normal,
+[data-laune="froh"] .mund-normal,
+[data-laune="froh"] .augen-froh,
 [data-laune="satt"] .mund-normal,
 [data-laune="satt"] .augen-froh,
 [data-laune="offen"] .mund-offen,
 [data-laune="kaut"] .mund-kaut,
 [data-laune="nein"] .mund-zu { display: inline; }
+
+.fuettern-herzen {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  height: 64px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fuettern-herzen svg { width: 38px; }
+.fuettern-herzen path {
+  fill: #ffffff80;
+  transition: fill 0.4s;
+}
+.fuettern-herzen .voll path { fill: #e5405e; }
+.fuettern-herzen .voll { animation: herz-voll 0.5s ease-out; }
 
 .fuettern-szene {
   position: relative;
@@ -46,7 +66,8 @@
   animation: bauch-reiben 0.7s ease-in-out infinite alternate;
 }
 [data-laune="satt"] .arm-rechts,
-[data-laune="satt"] .augen-offen { display: none; }
+[data-laune="satt"] .augen-offen,
+[data-laune="froh"] .augen-offen { display: none; }
 [data-laune="kaut"] .mund-kaut { animation: kauen 0.25s ease-in-out infinite alternate; }
 [data-laune="nein"] .kopf { animation: kopfschuetteln 0.8s ease-in-out; }
 
@@ -65,6 +86,12 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+  transform-origin: 0 80%;
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.6, 1), opacity 0.2s;
+}
+.fuettern-blase.weg {
+  opacity: 0;
+  transform: scale(0);
 }
 .fuettern-blase::before {
   content: "";
@@ -124,6 +151,12 @@
   transition: transform 0.25s ease-in, opacity 0.05s 0.22s;
 }
 
+.fuettern-essen.kommt { animation: auftischen 0.5s ease-out backwards; }
+.fuettern-essen.geht {
+  transition: transform 0.45s ease-in;
+  transform: translateX(-110vw) !important;
+}
+
 @media (orientation: portrait) {
   .fuettern-tisch { padding: 0 6vw; }
   .fuettern-essen { width: min(26vw, 13vh); }
@@ -141,6 +174,14 @@
   animation: kruemel 0.6s ease-in;
 }
 
+@keyframes herz-voll {
+  40% { transform: scale(1.5); }
+}
+@keyframes auftischen {
+  from { transform: translateX(110vw); }
+  60% { transform: translate(0, 0); }
+  80% { transform: translate(0, -24px); }
+}
 @keyframes kauen {
   from { transform: scaleY(0.25); }
   to { transform: scaleY(1.1); }

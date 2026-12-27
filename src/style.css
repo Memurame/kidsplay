@@ -49,14 +49,14 @@ svg { display: block; }
 }
 .startseite header {
   width: 100%;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  height: 72px;
+  margin-bottom: 14px;
+  padding: 0 10px;
 }
 .startseite h1 {
   margin: 0;
-  font-size: clamp(36px, 8vh, 72px);
+  font-size: 52px;
+  line-height: 72px;
   color: #fff;
   text-shadow: 0 3px 0 #2f78b7, 0 0 10px #2f78b7;
 }
@@ -69,16 +69,25 @@ svg { display: block; }
   gap: 24px;
 }
 .kachel {
-  width: min(44vw, 38vh, 280px);
+  --breite: min(44vw, 38vh, 280px);
+  width: var(--breite);
   padding: 12px;
   border-radius: 28px;
   background: #fff3c9;
   color: #5a3d12;
-  font-size: 28px;
+  font-size: min(28px, var(--breite) * 0.115);
   font-weight: 700;
   box-shadow: 0 6px 0 #0003;
 }
 .kachel svg { width: 100%; }
+
+/* Alle Kacheln in einer Reihe, im Hochformat 2 x 2 */
+@media (orientation: landscape) {
+  .kachel { --breite: min((100vw - 120px) / 4, 38vh, 280px); }
+}
+@media (orientation: portrait) {
+  .kacheln { max-width: 620px; }
+}
 
 .wiese {
   position: absolute;

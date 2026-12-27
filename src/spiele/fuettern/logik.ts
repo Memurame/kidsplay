@@ -12,7 +12,8 @@ export interface Wunsch<T> {
 export class FuetternLogik<T> {
   tisch: T[] = [];
   wuensche: Wunsch<T>[] = [];
-  private erfuellt = 0;
+  /** Anzahl erfüllter Wünsche in dieser Runde */
+  erfuellt = 0;
 
   constructor(
     private readonly auswahl: readonly T[],

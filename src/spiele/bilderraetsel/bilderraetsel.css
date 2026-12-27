@@ -1,0 +1,97 @@
+.raetsel-zaehler {
+  position: absolute;
+  top: 4px;
+  left: 160px;
+  right: 160px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.raetsel-zaehler svg {
+  flex: 0 1 46px;
+  min-width: 0;
+  fill: #ffffffb0;
+  stroke: #7fb0d8;
+  overflow: visible;
+}
+.raetsel-zaehler .gefunden {
+  fill: #ffd23f;
+  stroke: #f2a01f;
+  animation: raetsel-huepfen 0.5s;
+}
+
+.raetsel-tisch {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.raetsel-bild {
+  --rahmen: 5px;
+  width: min((100vw - 32px) / 2, (100vh - 86px) * 4 / 3);
+  border: var(--rahmen) solid #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 #0003;
+  cursor: pointer;
+  touch-action: none;
+}
+.raetsel-bild > svg {
+  width: 100%;
+  transition: filter 0.4s;
+}
+.raetsel-tisch.geschafft .raetsel-bild > svg { filter: brightness(0.7); }
+
+@media (orientation: portrait) {
+  .raetsel-tisch { flex-direction: column; }
+  .raetsel-bild { width: min(100vw - 20px, (100vh - 110px) / 2 * 4 / 3); }
+}
+
+.raetsel-kreis {
+  fill: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: raetsel-kreis 0.35s ease-out;
+}
+.funke {
+  fill: #fff34d;
+  stroke: #e08a00;
+  stroke-width: 3;
+  opacity: 0;
+  animation: raetsel-funkeln 0.8s 2;
+}
+.wackelt { animation: raetsel-wackeln 0.3s; }
+
+.raetsel-ende {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: max-content;
+  height: max-content;
+  margin: auto;
+  padding: 24px 28px 28px;
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 0 8px 30px #0006;
+  display: flex;
+  gap: 28px;
+}
+
+@keyframes raetsel-kreis {
+  from { transform: scale(1.6); opacity: 0; }
+}
+@keyframes raetsel-funkeln {
+  0%, 100% { opacity: 0; transform: scale(0.2); }
+  50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+}
+@keyframes raetsel-wackeln {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes raetsel-huepfen {
+  40% { transform: scale(1.5); }
+}

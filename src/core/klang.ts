@@ -1,25 +1,55 @@
-let kontext: AudioContext | undefined;
+import auftischen from "../klaenge/auftischen.mp3";
+import einrasten from "../klaenge/einrasten.mp3";
+import essen from "../klaenge/essen.mp3";
+import paar from "../klaenge/paar.mp3";
+import schluss from "../klaenge/schluss.mp3";
+import umdrehen from "../klaenge/umdrehen.mp3";
+import weigern from "../klaenge/weigern.mp3";
+import { audioKontext } from "./audio";
+import { einstellungen } from "./einstellungen";
+import { musikDaempfen } from "./musik";
 
-function ton(frequenz: number, start: number, dauer: number) {
-  // Browser erlauben Ton erst nach einer Berührung, darum hier und nicht beim Laden.
-  kontext ??= new AudioContext();
-  if (kontext.state !== "running") void kontext.resume();
-  const beginn = kontext.currentTime + start;
-  const oszillator = kontext.createOscillator();
+/** Aus, leise, mittel, laut */
+const PEGEL = [0, 0.3, 0.6, 1];
+
+const dateien = { auftischen, einrasten, essen, paar, schluss, umdrehen, weigern };
+type Name = keyof typeof dateien;
+const geladen = new Map<Name, AudioBuffer>();
+
+/** Lädt alle Klänge im Voraus, damit sie beim Antippen ohne Verzögerung kommen. */
+export function klaengeLaden() {
+  const dekoder = new OfflineAudioContext(1, 1, 44100);
+  for (const [name, url] of Object.entries(dateien) as [Name, string][]) {
+    fetch(url)
+      .then((antwort) => antwort.arrayBuffer())
+      .then((daten) => dekoder.decodeAudioData(daten))
+      .then((puffer) => geladen.set(name, puffer))
+      .catch(() => console.warn(`Klang «${name}» konnte nicht geladen werden`));
+  }
+}
+
+function abspielen(name: Name, verzoegerung = 0) {
+  const pegel = PEGEL[einstellungen.effekte]!;
+  const puffer = geladen.get(name);
+  if (pegel === 0 || !puffer) return;
+  const kontext = audioKontext();
+  const quelle = kontext.createBufferSource();
   const lautstaerke = kontext.createGain();
-  oszillator.type = "triangle";
-  oszillator.frequency.value = frequenz;
-  lautstaerke.gain.setValueAtTime(0.0001, beginn);
-  lautstaerke.gain.exponentialRampToValueAtTime(0.25, beginn + 0.02);
-  lautstaerke.gain.exponentialRampToValueAtTime(0.0001, beginn + dauer);
-  oszillator.connect(lautstaerke).connect(kontext.destination);
-  oszillator.start(beginn);
-  oszillator.stop(beginn + dauer);
+  quelle.buffer = puffer;
+  lautstaerke.gain.value = pegel;
+  quelle.connect(lautstaerke).connect(kontext.destination);
+  quelle.start(kontext.currentTime + verzoegerung);
 }
 
 export const klang = {
-  umdrehen: () => ton(440, 0, 0.12),
-  einrasten: () => ton(660, 0, 0.18),
-  paar: () => [523, 784].forEach((f, i) => ton(f, 0.15 + i * 0.13, 0.3)),
-  schluss: () => [523, 659, 784, 659, 784, 1047].forEach((f, i) => ton(f, i * 0.17, i === 5 ? 0.8 : 0.3)),
+  umdrehen: () => abspielen("umdrehen"),
+  einrasten: () => abspielen("einrasten"),
+  paar: () => abspielen("paar", 0.12),
+  essen: () => abspielen("essen"),
+  weigern: () => abspielen("weigern"),
+  auftischen: (sekunden: number) => abspielen("auftischen", sekunden),
+  schluss: () => {
+    if (einstellungen.effekte > 0) musikDaempfen(3000);
+    abspielen("schluss");
+  },
 };

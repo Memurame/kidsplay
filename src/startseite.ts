@@ -1,6 +1,6 @@
 import { knopf } from "./core/knopf";
-import { zahnrad } from "./core/symbole";
 import { tiere, type Tier } from "./core/tiere";
+import { einstellungsKnopf } from "./einstellungsfenster";
 import { spiele } from "./spiele/liste";
 
 const WIESENTIERE: Tier[] = ["kuh", "schaf", "hund", "schwein", "ente"];
@@ -12,13 +12,8 @@ export function startseite(app: HTMLElement) {
   const titel = document.createElement("h1");
   titel.textContent = __APP_NAME__;
 
-  // Vorerst nur das Symbol, noch ohne Funktion.
-  const einstellungen = document.createElement("div");
-  einstellungen.className = "rund";
-  einstellungen.innerHTML = zahnrad;
-
   const kopf = document.createElement("header");
-  kopf.append(titel, einstellungen);
+  kopf.append(titel, einstellungsKnopf(app));
 
   const kacheln = document.createElement("div");
   kacheln.className = "kacheln";

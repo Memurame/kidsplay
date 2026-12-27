@@ -3,6 +3,10 @@ export const pfote = (farbe: string) =>
 
 export const haus = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 14L90 50H78V84H58V60H42V84H22V50H10z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>`;
 
+export const herz = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 88C10 58 6 40 12 26C20 8 42 10 50 28C58 10 80 8 88 26C94 40 90 58 50 88z" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>`;
+
 export const nochmals = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M76 34A31 31 0 1 0 81 54" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M84 12V42H54z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
 
 export const zahnrad = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="#fff">${Array.from({ length: 8 }, (_, i) => `<rect x="41" y="6" width="18" height="24" rx="5" transform="rotate(${i * 45} 50 50)"/>`).join("")}</g><circle cx="50" cy="50" r="23" fill="none" stroke="#fff" stroke-width="18"/></svg>`;
+
+export const schliessen = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 24L76 76M76 24L24 76" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg>`;

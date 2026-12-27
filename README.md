@@ -8,6 +8,7 @@ Für Tablet und Touch-Notebook gemacht, läuft auch mit der Maus.
 - **Memory**: Tierpaare finden, mit 3, 6 oder 10 Paaren
 - **Puzzle**: 4, 9 oder 16 Teile, Konturen der Teile ein- und ausschaltbar
 - **Füttern**: Bär, Hase oder Affe geben, was sie sich wünschen
+- **Bilderrätsel**: 3, 6 oder 9 Unterschiede zwischen zwei Bildern finden
 
 ## Entwickeln
 
@@ -36,6 +37,7 @@ APP_NAME="Neuer Name" npm run build
 
 - **Neues Spiel**: eigener Ordner unter `src/spiele/` und ein Eintrag in `src/spiele/liste.ts`
 - **Neues Puzzlebild**: Datei im Format 4:3 (SVG, PNG, JPG oder WebP) in `src/spiele/puzzle/bilder/` legen
+- **Neues Rätselbild**: Szene mit neun Unterschieden in `src/spiele/bilderraetsel/szenen/` zeichnen und dort in `index.ts` eintragen
 
 ## Lizenz
 

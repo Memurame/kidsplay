@@ -3,17 +3,23 @@ import { klang } from "../../core/klang";
 import { knopf } from "../../core/knopf";
 import { sterne } from "../../core/sterne";
 import { stufenAuswahl, stufenKnopf } from "../../core/stufen";
-import { haus, nochmals } from "../../core/symbole";
+import { haus, herz, nochmals } from "../../core/symbole";
+import { Stufenverlauf } from "../../core/verlauf";
 import type { Spiel } from "../liste";
 import { figurArten, figurGanz, figurKopf, figurName, type Figur } from "./figuren";
 import { essenNamen, lebensmittel, type Essen } from "./lebensmittel";
-import { FuetternLogik } from "./logik";
+import { FuetternLogik, RUNDEN } from "./logik";
 
 const STUFEN = ["Ein Wunsch", "Zwei Wünsche", "Wünsche zählen"];
+const RUNDEN_PRO_STUFE = 1;
 const KAUEN_MS = 1000;
 const WEIGERN_MS = 900;
+const FREUDE_MS = 700;
+const ABRAEUMEN_MS = 450;
+const AUFTISCHEN_MS = 500;
+const ABSTAND_MS = 100;
 
-type Laune = "normal" | "offen" | "kaut" | "nein" | "satt";
+type Laune = "normal" | "offen" | "kaut" | "nein" | "froh" | "satt";
 
 const div = (klasse: string, inhalt = "") => {
   const element = document.createElement("div");
@@ -28,6 +34,7 @@ const mitte = (element: Element) => {
 };
 
 function starten(container: HTMLElement, zurStartseite: () => void) {
+  const verlauf = new Stufenverlauf(RUNDEN_PRO_STUFE);
   let zeitgeber: number | undefined;
 
   const hausKnopf = (klasse: string) =>
@@ -43,28 +50,37 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     container.replaceChildren(flaeche);
   }
 
-  const stufeWaehlen = () => ansicht(hausKnopf("rund haus-oben"), stufenAuswahl(STUFEN, tierWaehlen));
+  /** Nach der Wahl geht es mit demselben Tier weiter. */
+  function stufeWaehlen(figur: Figur) {
+    const auswahl = stufenAuswahl(STUFEN, (stufe) => {
+      verlauf.waehlen(stufe);
+      spielen(figur);
+    });
+    ansicht(hausKnopf("rund haus-oben"), auswahl);
+  }
 
-  function tierWaehlen(stufe: number) {
+  function tierWaehlen() {
     const auswahl = div("stufen");
     for (const figur of figurArten) {
       auswahl.append(
-        knopf("stufe fuettern-wahl", figurKopf(figur), figurName(figur), () => spielen(stufe, figur)),
+        knopf("stufe fuettern-wahl", figurKopf(figur), figurName(figur), () => spielen(figur)),
       );
     }
-    ansicht(hausKnopf("rund haus-oben"), stufenKnopf("rund stufen-oben", stufe, stufeWaehlen), auswahl);
+    ansicht(hausKnopf("rund haus-oben"), auswahl);
   }
 
-  function spielen(stufe: number, figur: Figur) {
+  function spielen(figur: Figur) {
+    const { stufe } = verlauf;
     const logik = new FuetternLogik<Essen>(essenNamen, stufe);
     const tier = div("fuettern-tier", figurGanz(figur));
     const blase = div("fuettern-blase");
     const tisch = div("fuettern-tisch");
     const szene = div("fuettern-szene");
+    const herzen = div("fuettern-herzen", herz.repeat(RUNDEN));
     szene.append(tier, blase, tisch);
     const maul = tier.querySelector(".maul")!;
 
-    let beschaeftigt = false;
+    let beschaeftigt = true;
     let gezogen: { element: HTMLElement; zeiger: number; x: number; y: number } | undefined;
 
     const laune = (neu: Laune) => (tier.dataset.laune = neu);
@@ -83,8 +99,44 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
       );
     }
 
-    function tischDecken() {
-      tisch.replaceChildren(...logik.tisch.map(essenHinlegen));
+    const herzenZeichnen = () =>
+      [...herzen.children].forEach((h, i) => h.classList.toggle("voll", i < logik.erfuellt));
+
+    /** Die Lebensmittel kommen nacheinander herein, erst danach erscheint der Wunsch. */
+    function auftischen() {
+      beschaeftigt = true;
+      blase.classList.add("weg");
+      blaseZeichnen();
+      const essen = logik.tisch.map(essenHinlegen);
+      essen.forEach((element, i) => {
+        element.classList.add("kommt");
+        element.style.animationDelay = `${i * ABSTAND_MS}ms`;
+        // Beim Aufkommen auf dem Tisch, nach 60 % der Bewegung
+        klang.auftischen((i * ABSTAND_MS + AUFTISCHEN_MS * 0.6) / 1000);
+      });
+      tisch.replaceChildren(...essen);
+      zeitgeber = window.setTimeout(
+        () => {
+          essen.forEach((element) => element.classList.remove("kommt"));
+          blase.classList.remove("weg");
+          beschaeftigt = false;
+        },
+        AUFTISCHEN_MS + (essen.length - 1) * ABSTAND_MS,
+      );
+    }
+
+    function wechseln() {
+      laune("froh");
+      sterne(szene, blase);
+      zeitgeber = window.setTimeout(() => {
+        blase.classList.add("weg");
+        [...tisch.children].forEach((element) => element.classList.add("geht"));
+        zeitgeber = window.setTimeout(() => {
+          laune("normal");
+          logik.neuerWunsch();
+          auftischen();
+        }, ABRAEUMEN_MS);
+      }, FREUDE_MS);
     }
 
     /** Liegt das gezogene Essen nahe genug am Mund? */
@@ -137,6 +189,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
       beschaeftigt = true;
       element.style.transform = "";
       laune("nein");
+      klang.weigern();
       zeitgeber = window.setTimeout(() => {
         beschaeftigt = false;
         laune("normal");
@@ -149,19 +202,17 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
       const b = mitte(maul);
       element.style.transform = `translate(${dx + b.x - a.x}px, ${dy + b.y - a.y}px) scale(0.1)`;
       element.classList.add("gegessen");
-      klang.paar();
+      klang.essen();
       laune("kaut");
       kruemeln();
       blaseZeichnen();
       zeitgeber = window.setTimeout(() => {
+        herzenZeichnen();
         if (logik.satt) return sattSein();
+        if (logik.wunschErfuellt) return wechseln();
         beschaeftigt = false;
         laune("normal");
-        if (logik.wunschErfuellt) {
-          logik.neuerWunsch();
-          blaseZeichnen();
-          tischDecken();
-        } else if (logik.tisch.includes(element.dataset.essen as Essen)) {
+        if (logik.tisch.includes(element.dataset.essen as Essen)) {
           element.replaceWith(essenHinlegen(element.dataset.essen as Essen));
         }
       }, KAUEN_MS);
@@ -188,22 +239,22 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
       tisch.replaceChildren();
       sterne(szene, tier);
       klang.schluss();
+      verlauf.geschafft();
       zeitgeber = window.setTimeout(() => {
         tisch.append(
-          knopf("rund gross gruen", nochmals, "Nochmals spielen", () => spielen(stufe, figur)),
-          stufenKnopf("rund gross", stufe, stufeWaehlen),
+          knopf("rund gross gruen", nochmals, "Nochmals spielen", () => spielen(figur)),
+          stufenKnopf("rund gross", stufe, () => stufeWaehlen(figur)),
           hausKnopf("rund gross"),
         );
       }, 900);
     }
 
     laune("normal");
-    blaseZeichnen();
-    tischDecken();
-    ansicht(hausKnopf("rund haus-oben"), stufenKnopf("rund stufen-oben", stufe, stufeWaehlen), szene);
+    ansicht(hausKnopf("rund haus-oben"), stufenKnopf("rund stufen-oben", stufe, () => stufeWaehlen(figur)), herzen, szene);
+    auftischen();
   }
 
-  stufeWaehlen();
+  tierWaehlen();
 }
 
 export const fuettern: Spiel = {

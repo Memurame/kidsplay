@@ -1,10 +1,11 @@
 import "./puzzle.css";
+import { bildWeiter } from "../../core/bildfolge";
 import { klang } from "../../core/klang";
 import { knopf } from "../../core/knopf";
-import { mischen } from "../../core/mischen";
 import { sterne } from "../../core/sterne";
 import { stufenAuswahl, stufenKnopf } from "../../core/stufen";
 import { haus, nochmals } from "../../core/symbole";
+import { Stufenverlauf } from "../../core/verlauf";
 import type { Spiel } from "../liste";
 import { kantenErzeugen, NOPPE, teilPfad } from "./form";
 import { aufteilung, PLAETZE, PuzzleLogik, rastetEin } from "./logik";
@@ -14,6 +15,7 @@ const BILDER = Object.values(
   import.meta.glob<string>("./bilder/*.{svg,png,jpg,webp}", { eager: true, query: "?url", import: "default" }),
 );
 const STUFEN = [2, 3, 4];
+const RUNDEN_PRO_STUFE = 2;
 const BREITE = 1600;
 const HOEHE = 1200;
 const ABSTAND = 16;
@@ -33,8 +35,8 @@ const konturBild = (mitTeilen: boolean) => {
 };
 
 function starten(container: HTMLElement, zurStartseite: () => void) {
+  const verlauf = new Stufenverlauf(RUNDEN_PRO_STUFE);
   let mitTeilen = true;
-  let letztesBild: string | undefined;
   let zeitgeber: number | undefined;
   let beobachter: ResizeObserver | undefined;
 
@@ -59,17 +61,20 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
   function auswaehlen() {
     const auswahl = stufenAuswahl(
       STUFEN.map((n) => `${n * n} Teile`),
-      spielen,
+      (stufe) => {
+        verlauf.waehlen(stufe);
+        spielen();
+      },
     );
     ansicht(hausKnopf("rund haus-oben"), auswahl);
   }
 
-  function spielen(stufe: number) {
+  function spielen() {
+    const bild = BILDER[bildWeiter("puzzle", BILDER.length)]!;
+    const { stufe } = verlauf;
     const n = STUFEN[stufe]!;
     const logik = new PuzzleLogik(n);
     const kanten = kantenErzeugen(n);
-    const bild = mischen(BILDER.filter((b) => BILDER.length === 1 || b !== letztesBild))[0]!;
-    letztesBild = bild;
 
     const breite = BREITE / n;
     const hoehe = HOEHE / n;
@@ -82,7 +87,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     const linien = kanten.map((_, i) => `<path d="${pfad(i)}"/>`).join("");
     feld.innerHTML = `<svg viewBox="0 0 ${BREITE} ${HOEHE}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="teillinien">${linien}</g><rect width="${BREITE}" height="${HOEHE}"/></svg>`;
 
-    const schalter = knopf("rund kontur-schalter", "", "Konturen der Teile", () => {
+    const schalter = knopf("rund kontur-schalter oben-rechts", "", "Konturen der Teile", () => {
       mitTeilen = !mitTeilen;
       konturZeigen();
     });
@@ -219,12 +224,13 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
       container.querySelectorAll(".haus-oben, .stufen-oben, .kontur-schalter").forEach((k) => k.remove());
       sterne(tisch, feld);
       klang.schluss();
+      verlauf.geschafft();
       zeitgeber = window.setTimeout(() => {
         const knoepfe = document.createElement("div");
         knoepfe.className = "puzzle-knoepfe";
         knoepfe.style.width = `${masse.ablageBreite}px`;
         knoepfe.append(
-          knopf("rund gross gruen", nochmals, "Nochmals spielen", () => spielen(stufe)),
+          knopf("rund gross gruen", nochmals, "Nochmals spielen", spielen),
           stufenKnopf("rund gross", stufe, auswaehlen),
           hausKnopf("rund gross"),
         );
@@ -243,7 +249,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     beobachter.observe(tisch);
   }
 
-  auswaehlen();
+  spielen();
 }
 
 export const puzzle: Spiel = {
