@@ -100,10 +100,14 @@ svg { display: block; }
   display: flex;
   justify-content: space-around;
 }
-.wiesentiere svg { width: min(16vw, 20vh); }
+.wiesentier {
+  width: min(16vw, 20vh);
+  background: none;
+}
 .gras {
   position: absolute;
   inset: 15vh -10vw 0;
   border-radius: 50% 50% 0 0 / 30% 30% 0 0;
   background: linear-gradient(#7ccb52, #4fa336);
+  pointer-events: none;
 }
