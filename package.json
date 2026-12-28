@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "testseite": "APP_NAME='Kidsplay Test' KONTAKT_NAME='Vorname Name' KONTAKT_EMAIL='kontakt@example.com' HOSTING='Testserver, Schweiz' vite --host",
     "build": "tsc && vite build",
     "test": "vitest run"
   },

@@ -20,6 +20,8 @@ npm run dev -- --host
 npm test
 ```
 
+`npm run testseite` startet dasselbe mit Beispielangaben für Name, Kontakt und Hosting.
+
 ## Veröffentlichen
 
 ```
@@ -51,7 +53,7 @@ Auf Android braucht es dafür HTTPS mit einem Zertifikat, dem das Gerät vertrau
 
 ## Lizenz
 
-Copyright (C) 2026 Memurame
+Copyright (C) 2026 Thomas Hirter
 
 Code, Grafiken und Klänge stehen unter der GNU Affero General Public License,
 Version 3 oder neuer. Der vollständige Text steht in [LICENSE](LICENSE).
