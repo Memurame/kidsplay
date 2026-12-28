@@ -105,6 +105,11 @@ svg { display: block; }
   .kacheln { max-width: 620px; }
 }
 
+/* Handy im Hochformat: ohne Namen */
+@media (orientation: portrait) and (max-width: 600px) {
+  .startseite h1 { display: none; }
+}
+
 .wiese {
   position: absolute;
   inset: auto 0 0;

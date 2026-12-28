@@ -5,7 +5,6 @@ import { klang } from "./core/klang";
 import { knopf } from "./core/knopf";
 import { musikAnpassen } from "./core/musik";
 import { zahnrad } from "./core/symbole";
-import { elternOeffnen } from "./eltern";
 import { installieren, vomSymbolGestartet } from "./installieren";
 
 const HALTEN_MS = 2000;
@@ -119,15 +118,6 @@ function fensterOeffnen(container: HTMLElement) {
         "Auf Startbildschirm",
         "Startet dann ohne Adressleiste",
         knopf("ausloeser", "Hinzufügen", "Auf Startbildschirm hinzufügen", () => void installieren(fenster)),
-      ),
-    );
-  }
-  if (__ELTERN__) {
-    zeilen.push(
-      zeile(
-        "Für Eltern",
-        "Datenschutz und Kontakt",
-        knopf("ausloeser", "Ansehen", "Für Eltern ansehen", () => elternOeffnen(container)),
       ),
     );
   }

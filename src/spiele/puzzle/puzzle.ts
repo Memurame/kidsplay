@@ -8,7 +8,7 @@ import { haus, nochmals } from "../../core/symbole";
 import { Stufenverlauf } from "../../core/verlauf";
 import type { Spiel } from "../liste";
 import { kantenErzeugen, NOPPE, teilPfad } from "./form";
-import { aufteilung, PLAETZE, PuzzleLogik, rastetEin } from "./logik";
+import { aufteilung, PLAETZE, PLAETZE_HANDY, PuzzleLogik, rastetEin } from "./logik";
 
 // Neues Bild: Datei im Format 4:3 in den Ordner bilder legen.
 const BILDER = Object.values(
@@ -19,6 +19,7 @@ const RUNDEN_PRO_STUFE = 2;
 const BREITE = 1600;
 const HOEHE = 1200;
 const ABSTAND = 16;
+const HANDY_HOCHFORMAT = "(orientation: portrait) and (max-width: 600px)";
 
 interface Teil {
   element: HTMLElement;
@@ -73,7 +74,9 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     const bild = BILDER[bildWeiter("puzzle", BILDER.length)]!;
     const { stufe } = verlauf;
     const n = STUFEN[stufe]!;
-    const logik = new PuzzleLogik(n);
+    // Gilt bis zum Schluss der Runde, auch wenn das Gerät gedreht wird.
+    const plaetze = matchMedia(HANDY_HOCHFORMAT).matches ? PLAETZE_HANDY : PLAETZE;
+    const logik = new PuzzleLogik(n, plaetze);
     const kanten = kantenErzeugen(n);
 
     const breite = BREITE / n;
@@ -103,29 +106,27 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     tisch.append(feld);
 
     const teile: Teil[] = [];
-    let masse = aufteilung(1, 1, 0);
-    let feldOben = 0;
+    let masse = aufteilung(1, 1, 0, plaetze);
     let gezogen: { teil: Teil; zeiger: number; dx: number; dy: number; x: number; y: number } | undefined;
 
-    const massstab = () => masse.feldBreite / BREITE;
-    const feldLinks = () => tisch.clientWidth - masse.feldBreite;
+    const massstab = () => masse.feld.breite / BREITE;
 
     /** Mitte und Grösse, die ein Teil im Ruhezustand hat. */
     function ruhelage(teil: Teil) {
       const m = massstab();
       if (teil.gelegt) {
         return {
-          x: feldLinks() + ((teil.nummer % n) + 0.5) * breite * m,
-          y: feldOben + (Math.floor(teil.nummer / n) + 0.5) * hoehe * m,
+          x: masse.feld.links + ((teil.nummer % n) + 0.5) * breite * m,
+          y: masse.feld.oben + (Math.floor(teil.nummer / n) + 0.5) * hoehe * m,
           s: 1,
         };
       }
-      const oben = (tisch.clientHeight - PLAETZE * masse.platzHoehe) / 2;
+      const { hochformat, ablage, platz } = masse;
       const voll = { b: (breite + 2 * rand) * m, h: (hoehe + 2 * rand) * m };
       return {
-        x: masse.ablageBreite / 2,
-        y: oben + (teil.platz + 0.5) * masse.platzHoehe,
-        s: Math.min(1, (masse.ablageBreite - 8) / voll.b, (masse.platzHoehe - 8) / voll.h),
+        x: ablage.links + ((hochformat ? teil.platz : 0) + 0.5) * platz.breite,
+        y: ablage.oben + ((hochformat ? 0 : teil.platz) + 0.5) * platz.hoehe,
+        s: Math.min(1, (platz.breite - 8) / voll.b, (platz.hoehe - 8) / voll.h),
       };
     }
 
@@ -133,16 +134,26 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
       teil.element.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s})`;
     }
 
+    function legen(element: HTMLElement, lage: typeof masse.feld) {
+      Object.assign(element.style, {
+        left: `${lage.links}px`,
+        top: `${lage.oben}px`,
+        width: `${lage.breite}px`,
+        height: `${lage.hoehe}px`,
+      });
+    }
+
+    function knoepfeAnordnen(knoepfe: HTMLElement) {
+      knoepfe.classList.toggle("nebeneinander", masse.hochformat);
+      legen(knoepfe, masse.ablage);
+    }
+
     function anordnen() {
       gezogen = undefined;
-      masse = aufteilung(tisch.clientWidth, tisch.clientHeight, ABSTAND);
-      feldOben = (tisch.clientHeight - masse.feldHoehe) / 2;
-      Object.assign(feld.style, {
-        left: `${feldLinks()}px`,
-        top: `${feldOben}px`,
-        width: `${masse.feldBreite}px`,
-        height: `${masse.feldHoehe}px`,
-      });
+      masse = aufteilung(tisch.clientWidth, tisch.clientHeight, ABSTAND, plaetze);
+      legen(feld, masse.feld);
+      const knoepfe = tisch.querySelector<HTMLElement>(".puzzle-knoepfe");
+      if (knoepfe) knoepfeAnordnen(knoepfe);
       for (const teil of teile) {
         teil.element.classList.remove("gleitet", "gezogen");
         teil.element.style.width = `${(breite + 2 * rand) * massstab()}px`;
@@ -228,7 +239,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
       zeitgeber = window.setTimeout(() => {
         const knoepfe = document.createElement("div");
         knoepfe.className = "puzzle-knoepfe";
-        knoepfe.style.width = `${masse.ablageBreite}px`;
+        knoepfeAnordnen(knoepfe);
         knoepfe.append(
           knopf("rund gross gruen", nochmals, "Nochmals spielen", spielen),
           stufenKnopf("rund gross", stufe, auswaehlen),
@@ -241,11 +252,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     ansicht(hausKnopf("rund haus-oben"), stufenKnopf("rund stufen-oben", stufe, auswaehlen), schalter, tisch);
     logik.ablage.forEach((_, platz) => teilBereitlegen(platz));
     anordnen();
-    beobachter = new ResizeObserver(() => {
-      anordnen();
-      const knoepfe = tisch.querySelector<HTMLElement>(".puzzle-knoepfe");
-      if (knoepfe) knoepfe.style.width = `${masse.ablageBreite}px`;
-    });
+    beobachter = new ResizeObserver(anordnen);
     beobachter.observe(tisch);
   }
 

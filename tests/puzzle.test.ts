@@ -27,12 +27,12 @@ test("Noppe und Bucht haben dieselbe Kontur", () => {
   expect(new Set(kante(links))).toEqual(new Set(kante(rechts)));
 });
 
-test.each([2, 3, 4])("%i x %i: höchstens 3 Teile sichtbar, am Ende alle gelegt", (n) => {
-  const spiel = new PuzzleLogik(n);
+test.each([[2, 3], [3, 3], [4, 3], [2, 2], [3, 2], [4, 2]])("Seitenlänge %i: höchstens %i Teile sichtbar, am Ende alle gelegt", (n, plaetze) => {
+  const spiel = new PuzzleLogik(n, plaetze);
   const gelegt = new Set<number>();
   while (!spiel.fertig) {
     const sichtbar = spiel.ablage.filter((t) => t !== undefined);
-    expect(sichtbar).toHaveLength(Math.min(3, n * n - gelegt.size));
+    expect(sichtbar).toHaveLength(Math.min(plaetze, n * n - gelegt.size));
     const platz = spiel.ablage.findIndex((t) => t !== undefined);
     gelegt.add(spiel.ablage[platz]!);
     spiel.legen(platz);
@@ -45,10 +45,37 @@ test("rastet bis zu einem Drittel der Teilgrösse ein", () => {
   expect(rastetEin(-80, 70, 400, 300)).toBe(false);
 });
 
-test.each([[1260, 714], [780, 1194], [1004, 514]])("Feld und Ablage passen in %i x %i", (b, h) => {
-  const a = aufteilung(b, h, 16);
-  expect(a.feldBreite + a.ablageBreite + 16).toBeCloseTo(b);
-  expect(a.feldHoehe).toBeLessThanOrEqual(h);
-  expect(a.platzHoehe * 3).toBeLessThanOrEqual(h);
-  expect(a.ablageBreite).toBeGreaterThan(b * 0.23);
+test.each([[1260, 714], [1004, 514]])("Querformat %i x %i: Ablage links vom Feld", (b, h) => {
+  const { feld, ablage, platz } = aufteilung(b, h, 16);
+  expect(ablage.breite + 16).toBeCloseTo(feld.links);
+  expect(feld.links + feld.breite).toBeCloseTo(b);
+  expect(feld.oben).toBeGreaterThanOrEqual(0);
+  expect(feld.hoehe).toBeLessThanOrEqual(h);
+  expect(platz.hoehe * 3).toBeLessThanOrEqual(h);
+  expect(ablage.breite).toBeGreaterThan(b * 0.23);
+});
+
+test.each([[340, 654], [370, 758], [800, 1094], [700, 720]])("Hochformat %i x %i: Ablage über dem Feld", (b, h) => {
+  const { feld, ablage, platz } = aufteilung(b, h, 16);
+  expect(ablage.oben).toBeGreaterThanOrEqual(-0.001);
+  expect(ablage.oben + ablage.hoehe + 16).toBeCloseTo(feld.oben);
+  expect(feld.oben + feld.hoehe).toBeLessThanOrEqual(h + 0.001);
+  expect(feld.links).toBeGreaterThanOrEqual(0);
+  expect(feld.breite).toBeLessThanOrEqual(b);
+  expect(platz.breite * 3).toBeCloseTo(b);
+  expect(platz.hoehe).toBeGreaterThan(h * 0.15);
+});
+
+test.each([[340, 654], [370, 758]])("Handy %i x %i: 2 breitere Plätze über dem Feld", (b, h) => {
+  const { feld, ablage, platz } = aufteilung(b, h, 16, 2);
+  expect(platz.breite * 2).toBeCloseTo(b);
+  expect(platz.hoehe).toBeCloseTo(b / 2);
+  expect(ablage.oben).toBeGreaterThanOrEqual(0);
+  expect(feld.oben + feld.hoehe).toBeLessThanOrEqual(h);
+});
+
+test("2 Plätze im Querformat passen links neben das Feld", () => {
+  const { feld, ablage, platz } = aufteilung(824, 304, 16, 2);
+  expect(platz.hoehe * 2).toBeLessThanOrEqual(304);
+  expect(ablage.breite + 16).toBeCloseTo(feld.links);
 });

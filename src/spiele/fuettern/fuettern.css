@@ -160,6 +160,28 @@
 @media (orientation: portrait) {
   .fuettern-tisch { padding: 0 6vw; }
   .fuettern-essen { width: min(26vw, 13vh); }
+  .fuettern-herzen {
+    left: auto;
+    right: 10px;
+    transform: none;
+  }
+  /* So breit wie die Wünsche, wächst nach links */
+  .fuettern-blase {
+    top: 2%;
+    left: auto;
+    min-width: 37%;
+  }
+  .fuettern-blase .wunsch { width: min(14vw, 15vh); }
+  /* Macht der Blase Platz */
+  .fuettern-tier { left: 30%; }
+}
+
+/* Handy: Herzen kleiner, damit sie neben den Knöpfen Platz haben, Wünsche grösser */
+@media (orientation: portrait) and (max-width: 600px) {
+  .fuettern-herzen { gap: 4px; }
+  .fuettern-herzen svg { width: 30px; }
+  .fuettern-blase .wunsch { width: min(17vw, 15vh); }
+  .fuettern-tier { left: 38%; }
 }
 
 .fuettern-kruemel {

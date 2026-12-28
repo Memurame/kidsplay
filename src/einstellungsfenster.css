@@ -57,3 +57,27 @@
     padding: 6px 0;
   }
 }
+
+/* Handy im Hochformat: Text oben, Knöpfe darunter gleich breit */
+@media (orientation: portrait) and (max-width: 600px) {
+  .einstellung {
+    gap: 6px;
+    min-height: 0;
+    padding: 8px 0;
+  }
+  .einstellung > div:first-child { flex-basis: 100%; }
+  .einstellung strong { font-size: 18px; }
+  .einstellung small {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .einstellung .auswahl { flex: 1 1 100%; }
+  .einstellung .auswahl button {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 44px;
+    padding: 0 4px;
+    border-radius: 14px;
+    font-size: 17px;
+  }
+}
