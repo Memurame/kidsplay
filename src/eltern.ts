@@ -2,7 +2,7 @@ import "./eltern.css";
 import { danebenSchliesst, fensterInhalt, fensterZeigen } from "./core/fenster";
 import { knopf } from "./core/knopf";
 
-const WEBSITE = "kinderspielwiese.ch";
+const WEBSITE = "https://kinderspielwiese.ch";
 
 function abschnitt(titel: string, ...texte: string[]) {
   const element = document.createElement("section");
@@ -19,10 +19,10 @@ function abschnitt(titel: string, ...texte: string[]) {
 
 function websiteAbschnitt() {
   const link = document.createElement("a");
-  link.className = "ausloeser";
-  link.href = `https://${WEBSITE}`;
-  link.textContent = `Zu ${WEBSITE}`;
-  const element = abschnitt("Website");
+  link.href = WEBSITE;
+  link.textContent = "Zur Website";
+  const element = abschnitt("Über die Spielwiese");
+  element.className = "website";
   element.append(link);
   return element;
 }

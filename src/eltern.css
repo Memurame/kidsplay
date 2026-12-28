@@ -28,10 +28,15 @@
   -webkit-user-select: text;
 }
 .eltern p + p { margin-top: 6px; }
-.eltern .ausloeser {
-  display: inline-flex;
-  align-items: center;
-  height: 48px;
-  margin-top: 4px;
-  text-decoration: none;
+.eltern .website {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 0;
+}
+.website h3 { margin: 0; }
+.website a {
+  color: #3478bd;
+  font-size: 16px;
+  line-height: 44px;
 }
