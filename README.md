@@ -3,6 +3,8 @@
 Kleine Lernspiele für Kinder ab etwa 3 Jahren, direkt im Browser.
 Ohne Login, ohne Werbung und ohne Tracking.
 
+**Jetzt spielen:** [kinderspielwiese.ch](https://kinderspielwiese.ch)
+
 ![Startseite mit den vier Spielen und Tieren auf einer Wiese](docs/startseite.webp)
 
 ## Spiele
