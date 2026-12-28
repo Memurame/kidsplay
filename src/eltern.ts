@@ -2,6 +2,8 @@ import "./eltern.css";
 import { danebenSchliesst, fensterInhalt, fensterZeigen } from "./core/fenster";
 import { knopf } from "./core/knopf";
 
+const WEBSITE = "kinderspielwiese.ch";
+
 function abschnitt(titel: string, ...texte: string[]) {
   const element = document.createElement("section");
   const ueberschrift = document.createElement("h3");
@@ -15,7 +17,17 @@ function abschnitt(titel: string, ...texte: string[]) {
   return element;
 }
 
-/** Datenschutz und Kontakt. Ohne die Angaben aus vite.config.ts gibt es die Seite nicht. */
+function websiteAbschnitt() {
+  const link = document.createElement("a");
+  link.className = "ausloeser";
+  link.href = `https://${WEBSITE}`;
+  link.textContent = `Zu ${WEBSITE}`;
+  const element = abschnitt("Website");
+  element.append(link);
+  return element;
+}
+
+/** Website, Datenschutz und Kontakt. Ohne die Angaben aus vite.config.ts gibt es die Seite nicht. */
 export function elternOeffnen(container: HTMLElement) {
   if (!__ELTERN__) return;
   const { name, email, hosting } = __ELTERN__;
@@ -23,6 +35,7 @@ export function elternOeffnen(container: HTMLElement) {
   fensterInhalt(
     fenster,
     "Für Eltern",
+    websiteAbschnitt(),
     abschnitt("Kostenlos", "Alle Spiele sind kostenlos, ohne Werbung und ohne Anmeldung."),
     abschnitt(
       "Auf diesem Gerät gespeichert",

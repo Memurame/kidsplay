@@ -28,3 +28,10 @@
   -webkit-user-select: text;
 }
 .eltern p + p { margin-top: 6px; }
+.eltern .ausloeser {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  margin-top: 4px;
+  text-decoration: none;
+}
