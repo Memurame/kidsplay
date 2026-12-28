@@ -48,7 +48,7 @@ export function elternOeffnen(container: HTMLElement) {
     abschnitt(
       "Verantwortlich und Kontakt",
       `${name}, ${email}`,
-      "Hier kannst du Auskunft über deine Daten verlangen oder sie berichtigen und löschen lassen.",
+      "Die App selbst sammelt keine Daten über dich oder dein Kind. Bei Fragen kannst du dich gern melden.",
     ),
   );
   fenster.classList.add("eltern");
