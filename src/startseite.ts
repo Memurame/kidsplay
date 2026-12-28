@@ -1,6 +1,7 @@
 import { klang, type Tierlaut } from "./core/klang";
 import { knopf } from "./core/knopf";
 import { tiere } from "./core/tiere";
+import { elternKnopf } from "./eltern";
 import { einstellungsKnopf } from "./einstellungsfenster";
 import { spiele } from "./spiele/liste";
 
@@ -32,11 +33,13 @@ export function startseite(app: HTMLElement) {
   const seite = document.createElement("div");
   seite.className = "startseite";
 
-  const titel = document.createElement("h1");
-  titel.textContent = __APP_NAME__;
-
   const kopf = document.createElement("header");
-  kopf.append(titel, einstellungsKnopf(app));
+  if (__APP_NAME__) {
+    const titel = document.createElement("h1");
+    titel.textContent = __APP_NAME__;
+    kopf.append(titel);
+  }
+  kopf.append(einstellungsKnopf(app));
 
   const kacheln = document.createElement("div");
   kacheln.className = "kacheln";
@@ -53,6 +56,6 @@ export function startseite(app: HTMLElement) {
   wiese.innerHTML = `<div class="wiesentiere"></div><div class="gras"></div>`;
   wiese.firstElementChild!.append(...WIESENTIERE.map(([tier, name]) => wiesentier(tier, name)));
 
-  seite.append(kopf, kacheln, wiese);
+  seite.append(kopf, kacheln, wiese, ...elternKnopf(app));
   app.replaceChildren(seite);
 }

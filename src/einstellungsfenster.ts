@@ -1,9 +1,12 @@
 import "./einstellungsfenster.css";
 import { einstellen, einstellungen, FALSCH_DAUERN, LAUTSTAERKEN } from "./core/einstellungen";
+import { danebenSchliesst, fensterInhalt, fensterZeigen } from "./core/fenster";
 import { klang } from "./core/klang";
 import { knopf } from "./core/knopf";
 import { musikAnpassen } from "./core/musik";
-import { schliessen, zahnrad } from "./core/symbole";
+import { zahnrad } from "./core/symbole";
+import { elternOeffnen } from "./eltern";
+import { installieren, vomSymbolGestartet } from "./installieren";
 
 const HALTEN_MS = 2000;
 const HINWEIS_MS = 2000;
@@ -68,18 +71,10 @@ function wahl<T>(optionen: [string, T][], aktuell: () => T, setzen: (wert: T) =>
 
 function fensterOeffnen(container: HTMLElement) {
   const fenster = document.createElement("dialog");
-  fenster.className = "einstellungen";
 
   const stufen = LAUTSTAERKEN.map((text, i): [string, number] => [text, i]);
 
-  const titel = document.createElement("h2");
-  titel.textContent = "Einstellungen";
-
-  const inhalt = document.createElement("div");
-  inhalt.className = "inhalt";
-  inhalt.append(
-    knopf("rund schliessen", schliessen, "Schliessen", () => fenster.close()),
-    titel,
+  const zeilen = [
     zeile(
       "Musik",
       "Im Hintergrund",
@@ -117,14 +112,26 @@ function fensterOeffnen(container: HTMLElement) {
         (automatischSchwerer) => einstellen({ automatischSchwerer }),
       ),
     ),
-  );
-  fenster.append(inhalt);
-
-  // Der Inhalt füllt das Fenster, ein Klick auf das Fenster selbst liegt also daneben.
-  fenster.addEventListener("click", (e) => {
-    if (e.target === fenster) fenster.close();
-  });
-  fenster.addEventListener("close", () => fenster.remove());
-  container.append(fenster);
-  fenster.showModal();
+  ];
+  if (!vomSymbolGestartet()) {
+    zeilen.push(
+      zeile(
+        "Auf Startbildschirm",
+        "Startet dann ohne Adressleiste",
+        knopf("ausloeser", "Hinzufügen", "Auf Startbildschirm hinzufügen", () => void installieren(fenster)),
+      ),
+    );
+  }
+  if (__ELTERN__) {
+    zeilen.push(
+      zeile(
+        "Für Eltern",
+        "Datenschutz und Kontakt",
+        knopf("ausloeser", "Ansehen", "Für Eltern ansehen", () => elternOeffnen(container)),
+      ),
+    );
+  }
+  fensterInhalt(fenster, "Einstellungen", ...zeilen);
+  danebenSchliesst(fenster);
+  fensterZeigen(container, fenster);
 }

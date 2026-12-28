@@ -1,6 +1,6 @@
 .raetsel-zaehler {
   position: absolute;
-  top: 4px;
+  top: calc(4px + var(--oben));
   left: 160px;
   right: 160px;
   height: 64px;
@@ -32,7 +32,7 @@
 }
 .raetsel-bild {
   --rahmen: 5px;
-  width: min((100vw - 32px) / 2, (100vh - 86px) * 4 / 3);
+  width: min((100vw - 32px) / 2, (100vh - 86px - var(--oben) - var(--unten)) * 4 / 3);
   border: var(--rahmen) solid #fff;
   border-radius: 18px;
   overflow: hidden;
@@ -48,7 +48,7 @@
 
 @media (orientation: portrait) {
   .raetsel-tisch { flex-direction: column; }
-  .raetsel-bild { width: min(100vw - 20px, (100vh - 110px) / 2 * 4 / 3); }
+  .raetsel-bild { width: min(100vw - 20px, (100vh - 110px - var(--oben) - var(--unten)) / 2 * 4 / 3); }
 }
 
 .raetsel-kreis {

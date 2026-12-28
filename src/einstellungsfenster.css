@@ -11,7 +11,7 @@
 
 .halten-hinweis {
   position: absolute;
-  top: 14px;
+  top: calc(14px + var(--oben));
   right: 88px;
   height: 44px;
   padding: 0 18px;
@@ -27,32 +27,6 @@
 @keyframes halten {
   from { opacity: 0.2; transform: scale(0.6); }
   to { opacity: 1; transform: scale(1); }
-}
-
-.einstellungen {
-  width: min(660px, 94vw);
-  max-height: 94vh;
-  padding: 0;
-  border: 0;
-  border-radius: 32px;
-  background: #fff;
-  color: #2d3e50;
-  box-shadow: 0 12px 40px #0005;
-}
-.einstellungen::backdrop { background: #1d3a5480; }
-
-.einstellungen .inhalt {
-  position: relative;
-  padding: 22px 30px 14px;
-}
-.einstellungen h2 {
-  margin: 0 70px 14px 0;
-  font-size: 32px;
-}
-.einstellungen .schliessen {
-  position: absolute;
-  top: 14px;
-  right: 14px;
 }
 
 .einstellung {
@@ -76,17 +50,10 @@
 }
 .einstellung .auswahl { display: flex; gap: 8px; }
 
-.wahl {
-  min-width: 78px;
-  height: 56px;
-  padding: 0 12px;
-  border-radius: 18px;
-  background: #e3edf5;
-  color: #2d3e50;
-  font-size: 19px;
-  font-weight: 700;
-}
-.wahl[aria-pressed="true"] {
-  background: #3478bd;
-  color: #fff;
+/* Niedrige Bildschirme: alle Zeilen ohne Scrollen */
+@media (max-height: 700px) {
+  .einstellung {
+    min-height: 0;
+    padding: 6px 0;
+  }
 }

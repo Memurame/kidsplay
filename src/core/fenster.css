@@ -1,0 +1,43 @@
+.fenster {
+  width: min(660px, 94vw);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: #fff;
+  color: #2d3e50;
+  box-shadow: 0 12px 40px #0005;
+}
+.fenster::backdrop { background: #1d3a5480; }
+
+.fenster .inhalt {
+  position: relative;
+  padding: 22px 30px 14px;
+}
+.fenster h2 {
+  margin: 0 70px 14px 0;
+  font-size: 32px;
+}
+.fenster .schliessen {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.wahl,
+.ausloeser {
+  min-width: 78px;
+  height: 56px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: #e3edf5;
+  color: #2d3e50;
+  font-size: 19px;
+  font-weight: 700;
+}
+.ausloeser { padding: 0 24px; }
+.ausloeser,
+.wahl[aria-pressed="true"] {
+  background: #3478bd;
+  color: #fff;
+}

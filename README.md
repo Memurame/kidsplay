@@ -27,11 +27,21 @@ npm run build
 ```
 
 Das Ergebnis liegt in `dist/` und läuft auf jedem Webserver im Hauptverzeichnis einer Domain.
-Der angezeigte Name lässt sich dabei ändern:
+Diese Angaben lassen sich dabei als Variablen mitgeben, alle sind freiwillig:
+
+| Variable | Wirkung |
+|---|---|
+| `APP_NAME` | Name der App. Ohne Angabe steht auf der Startseite kein Name. |
+| `KONTAKT_NAME`, `KONTAKT_EMAIL`, `HOSTING` | Für die Seite «Für Eltern» mit Datenschutz und Kontakt. Sie erscheint nur, wenn alle drei gesetzt sind. |
 
 ```
-APP_NAME="Neuer Name" npm run build
+APP_NAME="Neuer Name" KONTAKT_NAME="Vorname Name" KONTAKT_EMAIL="kontakt@example.com" HOSTING="Firma, Land" npm run build
 ```
+
+## Auf dem Startbildschirm
+
+In den Einstellungen lässt sich die App auf den Startbildschirm legen. Von dort startet sie ohne Adressleiste.
+Auf Android braucht es dafür HTTPS mit einem Zertifikat, dem das Gerät vertraut.
 
 ## Erweitern
 

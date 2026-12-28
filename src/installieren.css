@@ -1,0 +1,20 @@
+.schritte {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.schritte li {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 2px solid #e3edf5;
+  font-size: 21px;
+  line-height: 1.35;
+}
+.schritte :is(svg, img) {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+.schritte img { border-radius: 16px; }

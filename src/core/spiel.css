@@ -3,7 +3,7 @@
 .stufen-oben,
 .oben-rechts {
   position: absolute;
-  top: 4px;
+  top: calc(4px + var(--oben));
 }
 .haus-oben { left: 10px; }
 .stufen-oben { left: 86px; }
@@ -11,7 +11,7 @@
 
 .spielflaeche {
   height: 100%;
-  padding: 76px 10px 10px;
+  padding: calc(76px + var(--oben)) 10px calc(10px + var(--unten));
   background: linear-gradient(#a8e0ff, #dff5ff);
 }
 
