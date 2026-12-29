@@ -1,0 +1,130 @@
+.buchstaben-wiese {
+  overflow: hidden;
+  background: linear-gradient(#a8e0ff, #dff5ff 90px, #a5dc7c 170px, #7ccb52);
+}
+
+.buchstaben-zaehler {
+  position: absolute;
+  top: calc(4px + var(--oben));
+  left: 158px;
+  right: 82px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.buchstaben-zaehler svg {
+  flex: 0 1 46px;
+  min-width: 0;
+  fill: #ffffffb0;
+  stroke: #7fb0d8;
+  overflow: visible;
+}
+.buchstaben-zaehler .gefunden {
+  fill: #ffd23f;
+  stroke: #f2a01f;
+  animation: buchstaben-stern 0.5s;
+}
+
+.buchstaben-zug {
+  position: relative;
+  height: 100%;
+}
+.buchstaben-strasse {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linejoin: round;
+}
+.weg-rand { stroke: #5da83f59; }
+.weg-erde { stroke: #cfa06a; }
+.weg-mitte { stroke: #dfb987; }
+.weg-steine {
+  stroke: #b98a55;
+  stroke-linecap: round;
+}
+
+.buchstaben-wagen {
+  position: absolute;
+  background: none;
+}
+.buchstaben-wagen svg { overflow: visible; }
+.buchstaben-wagen .schild {
+  fill: #fffdf5;
+  transition: fill 0.3s;
+}
+.buchstaben-wagen text {
+  fill: #2d3e50;
+  font-family: system-ui, sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+}
+.buchstaben-wagen.gefunden .schild { fill: #ffd23f; }
+.buchstaben-wagen.gefunden { cursor: default; }
+
+.buchstaben-wagen.wackelt { animation: buchstaben-wackeln 0.4s; }
+
+.buchstaben-funken {
+  position: absolute;
+  z-index: 1;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.buchstaben-funken svg {
+  position: absolute;
+  left: 41%;
+  top: 36%;
+  width: 18%;
+  overflow: visible;
+  stroke: #e07a10;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: buchstaben-funke 0.75s ease-out;
+}
+
+/* Jede Reihe fährt in ihre Richtung: --fahrt ist -1 nach links und 1 nach rechts */
+.faehrt-ein .buchstaben-wagen { animation: buchstaben-einfahren 1.15s ease-out backwards; }
+.faehrt-weg .buchstaben-wagen { animation: buchstaben-wegfahren 1.6s ease-in forwards; }
+.rauch { animation: buchstaben-rauch 1.4s ease-out infinite; }
+.kachel .rauch { animation: none; }
+
+.buchstaben-ende {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.buchstaben-ende .rund {
+  width: min(112px, 27vw);
+  height: min(112px, 27vw);
+}
+
+@keyframes buchstaben-einfahren {
+  from { transform: translateX(calc(var(--fahrt) * -110vw)); }
+}
+@keyframes buchstaben-wegfahren {
+  to { transform: translateX(calc(var(--fahrt) * 110vw)); }
+}
+@keyframes buchstaben-wackeln {
+  20%, 60% { transform: translateX(-5%) rotate(-3deg); }
+  40%, 80% { transform: translateX(5%) rotate(3deg); }
+}
+@keyframes buchstaben-funke {
+  from { opacity: 1; transform: rotate(var(--winkel)) translateX(25cqw) scale(0.5); }
+  60% { opacity: 1; }
+  to { opacity: 0; transform: rotate(var(--winkel)) translateX(calc(var(--weite) * 1cqw)) scale(0.7) rotate(160deg); }
+}
+@keyframes buchstaben-stern {
+  40% { transform: scale(1.5); }
+}
+@keyframes buchstaben-rauch {
+  from { opacity: 0.9; transform: translateY(4px); }
+  to { opacity: 0; transform: translate(6px, -8px); }
+}

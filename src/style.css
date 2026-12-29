@@ -97,12 +97,13 @@ svg { display: block; }
 }
 .kachel svg { width: 100%; }
 
-/* Alle Kacheln in einer Reihe, im Hochformat 2 x 2 */
+/* Alle Kacheln in einer Reihe, im Hochformat zwei nebeneinander in drei Reihen */
 @media (orientation: landscape) {
-  .kachel { --breite: min((100vw - 120px) / 4, 38vh, 280px); }
+  .kachel { --breite: min((100vw - 144px) / 5, 38vh, 280px); }
 }
 @media (orientation: portrait) {
   .kacheln { max-width: 620px; }
+  .kachel { --breite: min(44vw, (83.8vh - 72px - var(--oben) - var(--tier) - 64px) / 3, 280px); }
 }
 
 /* Handy im Hochformat: ohne Namen */
