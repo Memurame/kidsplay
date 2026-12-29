@@ -65,7 +65,7 @@ export const klang = {
   },
   auftischen: (sekunden: number) => abspielen("auftischen", sekunden),
   schluss: () => {
-    if (einstellungen.effekte > 0) musikDaempfen(3000);
+    if (einstellungen.effekte > 0) musikDaempfen(2300);
     abspielen("schluss");
   },
 };
