@@ -95,3 +95,15 @@
 @keyframes raetsel-huepfen {
   40% { transform: scale(1.5); }
 }
+
+@media (orientation: portrait) and (max-width: 600px) {
+  .raetsel-ende {
+    padding: 16px 16px 20px;
+    border-radius: 30px;
+    gap: 14px;
+  }
+  .raetsel-ende .rund {
+    width: min(112px, 24vw);
+    height: min(112px, 24vw);
+  }
+}
