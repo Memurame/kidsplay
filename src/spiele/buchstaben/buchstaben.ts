@@ -18,6 +18,9 @@ const FAHREN_MS = 1200;
 const FREUDE_MS = 1100;
 const WACKELN_MS = 450;
 
+/** «Wo ist das …?» */
+const frage = (buchstabe: string) => `buchstaben/${buchstabe.toLowerCase()}`;
+
 function starten(container: HTMLElement, zurStartseite: () => void) {
   const verlauf = new Stufenverlauf(RUNDEN_PRO_STUFE);
   let zeitgeber: number | undefined;
@@ -53,7 +56,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
   function spielen() {
     const { stufe } = verlauf;
     const logik = new BuchstabenLogik(stufe);
-    stimme.bereitmachen(logik.anhaenger);
+    stimme.bereitmachen(logik.anhaenger.map(frage));
     let beschaeftigt = true;
 
     const zaehler = document.createElement("div");
@@ -95,7 +98,7 @@ function starten(container: HTMLElement, zurStartseite: () => void) {
     }
 
     const fragen = () => {
-      if (logik.gesucht) void stimme.fragen(logik.gesucht);
+      if (logik.gesucht) void stimme.sagen(frage(logik.gesucht));
     };
 
     function tippen(buchstabe: string, element: HTMLButtonElement) {

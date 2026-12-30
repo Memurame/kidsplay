@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { essenNamen } from "../src/spiele/fuettern/lebensmittel";
+import { essenNamen } from "../src/core/lebensmittel";
 import { FuetternLogik } from "../src/spiele/fuettern/logik";
 
 test.each([[0, 3, 1], [1, 5, 2], [2, 6, 2]])("Stufe %i: %i Lebensmittel, %i gewünscht", (stufe, tisch, arten) => {

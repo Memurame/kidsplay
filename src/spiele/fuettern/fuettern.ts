@@ -7,7 +7,7 @@ import { haus, herz, nochmals } from "../../core/symbole";
 import { Stufenverlauf } from "../../core/verlauf";
 import type { Spiel } from "../liste";
 import { figurArten, figurGanz, figurKopf, figurName, type Figur } from "./figuren";
-import { essenNamen, lebensmittel, type Essen } from "./lebensmittel";
+import { essenNamen, lebensmittel, type Essen } from "../../core/lebensmittel";
 import { FuetternLogik, RUNDEN } from "./logik";
 
 const STUFEN = ["Ein Wunsch", "Zwei Wünsche", "Wünsche zählen"];

@@ -1,6 +1,7 @@
 import auftischen from "../klaenge/auftischen.mp3";
 import einrasten from "../klaenge/einrasten.mp3";
 import essen from "../klaenge/essen.mp3";
+import flieger from "../klaenge/flieger.mp3";
 import paar from "../klaenge/paar.mp3";
 import schluss from "../klaenge/schluss.mp3";
 import ente from "../klaenge/tiere/ente.mp3";
@@ -20,7 +21,7 @@ const PEGEL = [0, 0.3, 0.6, 1];
 const tierlaute = { ente, hund, kuh, schaf, schwein };
 export type Tierlaut = keyof typeof tierlaute;
 
-const dateien = { auftischen, einrasten, essen, paar, schluss, umdrehen, weigern, ...tierlaute };
+const dateien = { auftischen, einrasten, essen, flieger, paar, schluss, umdrehen, weigern, ...tierlaute };
 type Name = keyof typeof dateien;
 const geladen = new Map<Name, AudioBuffer>();
 
@@ -51,6 +52,7 @@ function abspielen(name: Name, verzoegerung = 0) {
 }
 
 let letzterTierlaut: AudioBufferSourceNode | undefined;
+let letzterFlieger: AudioBufferSourceNode | undefined;
 
 export const klang = {
   umdrehen: () => abspielen("umdrehen"),
@@ -63,6 +65,11 @@ export const klang = {
     letzterTierlaut?.stop();
     letzterTierlaut = abspielen(tier);
   },
+  /** Propeller, solange das Flugzeug hereinfliegt */
+  flieger: () => {
+    letzterFlieger = abspielen("flieger");
+  },
+  fliegerStill: () => letzterFlieger?.stop(),
   auftischen: (sekunden: number) => abspielen("auftischen", sekunden),
   schluss: () => {
     if (einstellungen.effekte > 0) musikDaempfen(2300);
