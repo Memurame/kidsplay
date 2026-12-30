@@ -14,6 +14,10 @@
   justify-content: center;
   gap: 4px;
 }
+/* Genau in der Mitte, sobald neben den Knöpfen genug Platz ist */
+@media (min-width: 600px) {
+  .buchstaben-zaehler { right: 158px; }
+}
 .buchstaben-zaehler svg {
   flex: 0 1 46px;
   min-width: 0;

@@ -50,14 +50,17 @@ svg { display: block; }
 .rund.gruen { background: #5cb947; }
 
 .startseite {
-  --tier: min(16vw, 20vh);
+  /* dvh ist die sichtbare Höhe, auch wenn der Browser seine Adressleiste zeigt */
+  --tier: min(11vw, 14dvh);
+  /* So hoch über dem unteren Rand stehen die Tiere */
+  --boden: 16.2dvh;
   height: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   /* Platz der Tiere, damit die Kacheln in der Mitte darüber stehen */
-  padding-bottom: calc(16.2vh + var(--tier));
+  padding-bottom: calc(var(--boden) + var(--tier));
   overflow: hidden;
   background: linear-gradient(#8fd6ff, #e4f7ff 75%);
 }
@@ -85,7 +88,7 @@ svg { display: block; }
   gap: 24px;
 }
 .kachel {
-  --breite: min(44vw, 38vh, 280px);
+  --breite: min(44vw, 38dvh, 280px);
   width: var(--breite);
   padding: 12px;
   border-radius: 28px;
@@ -97,13 +100,23 @@ svg { display: block; }
 }
 .kachel svg { width: 100%; }
 
-/* Alle Kacheln in einer Reihe, im Hochformat zwei nebeneinander in drei Reihen */
+/* Im Querformat drei Kacheln nebeneinander in zwei Reihen, im Hochformat zwei nebeneinander in drei Reihen */
 @media (orientation: landscape) {
-  .kachel { --breite: min((100vw - 144px) / 5, 38vh, 280px); }
+  .kacheln {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+  }
+  .kachel { --breite: min((100vw - 96px) / 3, (100dvh - var(--boden) - 72px - var(--oben) - var(--tier) - 80px) / 2, 280px); }
+}
+/* Handy im Querformat: zwei Reihen wären dort zu klein */
+@media (orientation: landscape) and (max-height: 500px) {
+  .kacheln { grid-template-columns: repeat(6, auto); }
+  .kachel { --breite: min((100vw - 168px) / 6, 38dvh, 280px); }
 }
 @media (orientation: portrait) {
+  .startseite { --boden: 18dvh; }
   .kacheln { max-width: 620px; }
-  .kachel { --breite: min(44vw, (83.8vh - 72px - var(--oben) - var(--tier) - 64px) / 3, 280px); }
+  .kachel { --breite: min(44vw, (100dvh - var(--boden) - 72px - var(--oben) - var(--tier) - 96px) / 3, 280px); }
 }
 
 /* Handy im Hochformat: ohne Namen */
@@ -114,11 +127,11 @@ svg { display: block; }
 .wiese {
   position: absolute;
   inset: auto 0 0;
-  height: 34vh;
+  height: 34dvh;
 }
 .wiesentiere {
   position: absolute;
-  inset: auto 4vw 16.2vh;
+  inset: auto 4vw var(--boden);
   display: flex;
   justify-content: space-around;
 }
@@ -128,7 +141,7 @@ svg { display: block; }
 }
 .gras {
   position: absolute;
-  inset: 15vh -10vw 0;
+  inset: 15dvh -10vw 0;
   border-radius: 50% 50% 0 0 / 30% 30% 0 0;
   background: linear-gradient(#7ccb52, #4fa336);
   pointer-events: none;
