@@ -9,11 +9,12 @@ Ohne Login, ohne Werbung und ohne Tracking.
 
 ## Spiele
 
-| | |
-|---|---|
-| **Memory**<br>Tierpaare finden, mit 3, 6 oder 10 Paaren<br><br>![Memory](docs/memory.webp) | **Puzzle**<br>Bilder mit 4, 9 oder 16 Teilen zusammensetzen<br><br>![Puzzle](docs/puzzle.webp) |
-| **Füttern**<br>Bär, Hase oder Affe geben, was sie sich wünschen<br><br>![Füttern](docs/fuettern.webp) | **Bilderrätsel**<br>3, 6 oder 9 Unterschiede zwischen zwei Bildern finden<br><br>![Bilderrätsel](docs/bilderraetsel.webp) |
-| **Buchstaben**<br>Den gesprochenen Buchstaben auf den Anhängern des Traktors finden, mit 6 bis 9 Buchstaben<br><br>![Buchstaben](docs/buchstaben.webp) | **Lesen**<br>Das Wort hinter dem Flugzeug lesen und das passende Bild unter vier antippen, mit kurzen bis langen Wörtern<br><br>![Lesen](docs/lesen.webp) |
+- **Memory:** Tierpaare finden, mit 3, 6 oder 10 Paaren
+- **Puzzle:** Bilder mit 4, 9 oder 16 Teilen zusammensetzen
+- **Füttern:** Bär, Hase oder Affe geben, was sie sich wünschen
+- **Bilderrätsel:** 3, 6 oder 9 Unterschiede zwischen zwei Bildern finden
+- **Buchstaben:** Den gesprochenen Buchstaben auf den Anhängern des Traktors finden, mit 6 bis 9 Buchstaben
+- **Lesen:** Das Wort hinter dem Flugzeug lesen und das passende Bild unter vier antippen, mit kurzen bis langen Wörtern
 
 ## Gut zu wissen
 
@@ -96,4 +97,4 @@ Davon ausgenommen sind diese Dateien. Ihre Nutzungsrechte sind noch nicht geklä
 
 - Musik in `src/musik/`
 - Klänge in `src/klaenge/`
-- Puzzlebilder in `src/spiele/puzzle/bilder/`, auch dort, wo sie in `docs/` zu sehen sind
+- Puzzlebilder in `src/spiele/puzzle/bilder/`
