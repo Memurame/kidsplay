@@ -5,7 +5,7 @@ Ohne Login, ohne Werbung und ohne Tracking.
 
 **Jetzt spielen:** [kinderspielwiese.ch](https://kinderspielwiese.ch)
 
-![Startseite mit den vier Spielen und Tieren auf einer Wiese](docs/startseite.webp)
+![Startseite mit den sechs Spielen und Tieren auf einer Wiese](docs/startseite.webp)
 
 ## Spiele
 
@@ -13,11 +13,12 @@ Ohne Login, ohne Werbung und ohne Tracking.
 |---|---|
 | **Memory**<br>Tierpaare finden, mit 3, 6 oder 10 Paaren<br><br>![Memory](docs/memory.webp) | **Puzzle**<br>Bilder mit 4, 9 oder 16 Teilen zusammensetzen<br><br>![Puzzle](docs/puzzle.webp) |
 | **Füttern**<br>Bär, Hase oder Affe geben, was sie sich wünschen<br><br>![Füttern](docs/fuettern.webp) | **Bilderrätsel**<br>3, 6 oder 9 Unterschiede zwischen zwei Bildern finden<br><br>![Bilderrätsel](docs/bilderraetsel.webp) |
+| **Buchstaben**<br>Den gesprochenen Buchstaben auf den Anhängern des Traktors finden, mit 6 bis 9 Buchstaben<br><br>![Buchstaben](docs/buchstaben.webp) | **Lesen**<br>Das Wort hinter dem Flugzeug lesen und das passende Bild unter vier antippen, mit kurzen bis langen Wörtern<br><br>![Lesen](docs/lesen.webp) |
 
 ## Gut zu wissen
 
 - **Geräte:** läuft auf Tablet, Handy und Notebook, mit Touch oder Maus, im Hoch- und Querformat.
-- **Ohne Lesen spielbar:** Die Kinder bedienen alles über Bilder und Symbole.
+- **Ohne Lesen spielbar:** Die Kinder bedienen alles über Bilder und Symbole. Nur im Spiel «Lesen» geht es um geschriebene Wörter, die sie sich auch vorlesen lassen können.
 - **Schwierigkeit:** Jedes Spiel beginnt leicht und wird nach geschafften Runden schwerer. Das lässt sich ausschalten, und jede Stufe ist auch direkt wählbar.
 - **Einstellungen:** Das Zahnrad öffnet sich erst nach 2 Sekunden Halten, damit Kinder nichts aus Versehen verstellen.
 - **Startbildschirm:** In den Einstellungen lässt sich die App auf den Startbildschirm legen. Von dort startet sie ohne Adressleiste. Auf Android braucht es dafür HTTPS mit einem Zertifikat, dem das Gerät vertraut.
@@ -67,9 +68,9 @@ Die App ist in TypeScript geschrieben und kommt im Browser ohne Framework aus. G
 
 ```
 src/
-  core/      Gemeinsames: Klang, Musik, Einstellungen, Stufen, Tiere
+  core/      Gemeinsames: Klang, Stimme, Musik, Einstellungen, Stufen, Tiere
   spiele/    ein Ordner pro Spiel, dazu die Liste aller Spiele
-  klaenge/   Effekte und Tierlaute
+  klaenge/   Effekte, Tierlaute, gesprochene Buchstaben und Wörter
   musik/     Hintergrundmusik
 tests/       Tests der Spiellogik
 ```
